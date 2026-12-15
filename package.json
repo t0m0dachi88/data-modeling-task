@@ -1,0 +1,24 @@
+{
+  "name": "library-loans-service",
+  "version": "1.0.0",
+  "description": "Library loans HTTP service using Node.js, Express, PostgreSQL (Docker Compose), SQL migrations, 15,000+ seeded loans, indexed active-loans query, and DB-enforced double-lending prevention.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "up": "docker compose up --build -d --wait",
+    "down": "docker compose down",
+    "db:up": "docker compose up -d --wait postgres",
+    "migrate": "node src/migrate.js",
+    "seed": "node src/seed.js",
+    "benchmark": "node src/benchmark.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  }
+}
